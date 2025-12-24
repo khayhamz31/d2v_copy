@@ -55,20 +55,22 @@ class Dataset(object):
             self.nfeature = 16
             
              
-    def __get_data(self,file,rootdir):
-
-        # read dataset folds
-        datadir = os.path.join(rootdir, "test_datasets", file)
+    def __get_data(self, file, rootdir):
+        # Go up one level from rootdir (which is Dataset2Vec) to reach test_datasets
+        parent_dir = os.path.dirname(rootdir)
+        datadir = os.path.join(parent_dir, "test_datasets", file)
+        
         # read internal predictors
-        data = pd.read_csv(f"{datadir}/{file}_py.dat",header=None)
+        data = pd.read_csv(os.path.join(datadir, f"{file}_py.dat"), header=None)
         # transform to numpy
-        data    = np.asarray(data)
+        data = np.asarray(data)
+        
         # read internal target
-        labels = pd.read_csv(f"{datadir}/labels_py.dat",header=None)
+        labels = pd.read_csv(os.path.join(datadir, "labels_py.dat"), header=None)
         # transform to numpy
-        labels    = np.asarray(labels)        
-
-        return data,labels
+        labels = np.asarray(labels)
+        
+        return data, labels
 
     def sample_batch(self,data,labels,ninstanc,nclasses,nfeature):
         '''
